@@ -16,6 +16,10 @@ services:
       COMMITTER_NAME: content-bot                           # required: git committer of every commit (the token's bot account)
       COMMITTER_EMAIL: content-bot@your-forgejo-host.com    # required
       # MAX_BODY_MB: 25                                     # max publish size (media uploads are base64)
+      # Read-only bridge for Claude's GitLab connector. Needs its own tunnel hostname -> http://forgejo-gitlab-shim:8081
+      # BRIDGE_PORT: "8081"
+      # BRIDGE_PUBLIC_URL: https://gitlab-bridge.example.com
+      # BRIDGE_ALLOWED_REPOS: your-user/your-repo           # optional: only expose these repos
     depends_on:
       - forgejo
     # No ports needed when the tunnel connector is on the same Docker network.
